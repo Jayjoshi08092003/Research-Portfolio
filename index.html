@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jay Joshi research portfolio</title>
+<meta name="claude:search" content="Personal website of Jay Joshi, a master's student working on AI safety and interpretability. Visitors send signals through a glowing 3D model, explore attention data, change numbers in a small attention example, and browse research, reviewing, writing, experience, skills and certificates. Dark science-fiction look in purple, teal and yellow. Also: portfolio, online CV, academic homepage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jay Joshi works on AI safety and interpretability. Research projects, reviewing, writing, experience and contact details.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jay Joshi: AI safety and interpretability research">
+<meta property="og:description" content="Master's student in Ahmedabad, India, graduating in 2027. Research projects, code, writing and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Palette: viridis, the colour map used for the attention chart in the project notebook */
+:root{--night:#10031a;--panel:#1b0929;--ink:#f8f4fc;--soft:#d3c6df;--line:rgba(255,255,255,.15);--teal:#2fb5a7;--mint:#8be6d8;--lime:#90d743;--sun:#fde725;--vir:linear-gradient(90deg,#6a3fa0,#31688e,#21918c,#35b779,#90d743,#fde725)}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 700px at 92% 18%,rgba(33,145,140,.30),transparent 70%),radial-gradient(1000px 800px at 0% 62%,rgba(106,63,160,.42),transparent 70%),radial-gradient(800px 600px at 85% 105%,rgba(144,215,67,.13),transparent 70%)}
+h1,h2,h3{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:120%;font-weight:800;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.6vw,62px);margin-bottom:clamp(24px,4vw,48px)}
+h3{font-size:23px;line-height:1.2;font-weight:700}
+p{margin:0 0 14px;max-width:64ch}p:last-child{margin-bottom:0}
+ul{list-style:none;margin:0;padding:0}
+a{color:var(--mint);text-underline-offset:3px}a:hover{color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{padding:clamp(60px,8vw,116px) max(16px,5vw,calc(50% - 610px))}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink);font:600 16px/1 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.btn:hover{background:var(--ink);color:var(--night);transform:translateY(-2px)}
+.btn.go{background:var(--sun);border-color:var(--sun);color:var(--night);box-shadow:0 12px 44px -10px rgba(253,231,37,.7)}.btn.go:hover{background:#fff49a;border-color:#fff49a}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.glass{position:relative;border:1px solid transparent;border-radius:24px;background:linear-gradient(170deg,#210c32,#150520) padding-box,linear-gradient(135deg,rgba(253,231,37,.62),rgba(47,181,167,.45) 32%,rgba(255,255,255,.10) 68%) border-box;overflow:hidden}
+.tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(253,231,37,.16),transparent 65%)}.tilt:hover::after{opacity:1}
+.st{display:inline-block;margin:10px 0 14px;padding:5px 14px;border-radius:14px;background:rgba(47,181,167,.18);color:var(--mint);font-size:15px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:6px}.links a{display:inline-flex;align-items:center;min-height:44px}
+.note{font-size:15px;color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:16px;top:-80px;background:var(--sun);color:var(--night);padding:12px 18px;z-index:9;border-radius:8px}.skip:focus{top:12px}
+.prog{position:fixed;inset:0 0 auto;height:4px;background:var(--vir);transform:scaleX(0);transform-origin:0 0;z-index:8}
+.nav{position:sticky;top:14px;z-index:7;width:fit-content;max-width:calc(100% - 24px);margin:14px auto -66px;padding:4px 8px;border-radius:999px;background:rgba(20,5,32,.88);border:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:16px}.nav a:hover{background:rgba(255,255,255,.12);color:var(--sun)}
+@media(max-width:480px){.nav a{padding:0 10px;font-size:15px}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<div class="prog" aria-hidden="true"></div>
+<nav class="nav" aria-label="Sections">
+  <a href="#detector">Detector</a><a href="#research">Research</a><a href="#reviewing">Reviewing</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="main">
+<style>
+.hero{position:relative;min-height:min(100vh,900px);display:grid;align-items:center;background:radial-gradient(circle at 72% 42%,#0f4d52,var(--night) 62%);cursor:crosshair}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--night),transparent 24%),linear-gradient(90deg,rgba(16,3,26,.86),rgba(16,3,26,.5) 36%,transparent 62%)}
+.hero .in{position:relative;z-index:1;max-width:660px;cursor:auto}
+.hero h1{font-size:clamp(56px,10.5vw,124px);font-weight:900;font-stretch:125%;line-height:.92;letter-spacing:-.02em;margin-bottom:26px}
+.lead{font-size:clamp(20px,2.4vw,25px);line-height:1.42;max-width:32ch}
+
+.hero .about{color:var(--soft);max-width:51ch;margin-bottom:28px}
+.cap{position:absolute;right:max(16px,5vw);bottom:22px;z-index:1;margin:0;max-width:34ch;text-align:right;font-size:14px;line-height:1.45;color:var(--soft)}
+@media(max-width:900px){.hero{align-items:end;min-height:0;padding-top:min(60vh,470px)!important;padding-bottom:84px!important}.hero::after{background:linear-gradient(0deg,var(--night) 46%,rgba(16,3,26,.55) 62%,transparent 78%)}.lead{max-width:none}.cap{left:max(16px,5vw);right:auto;text-align:left;max-width:none;bottom:18px}}
+</style>
+<section class="hero wrap">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="in">
+    <h1>Jay Joshi</h1>
+    <p class="lead">I work on AI safety and interpretability: monitoring what happens inside a model, and showing why it decided what it did.</p>
+    <p class="about">Master’s student in Information Technology at L.D. College of Engineering, Ahmedabad, graduating in 2027. I’m looking for AI safety fellowships, research internships, research engineering roles and funded PhD positions.</p>
+    <div class="acts">
+      <a class="btn go" href="mailto:jayjj6272@gmail.com">Email me</a>
+      <a class="btn" id="cv" href="Jay_Joshi_CV.pdf" download hidden>Download CV</a>
+      <a class="btn" href="https://github.com/Jayjoshi08092003">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/jay-joshi-7b4961232/">LinkedIn</a>
+    </div>
+  </div>
+  <p class="cap">Illustration of a monitor reading a model layer by layer. Tap it to send a signal through.</p>
+</section>
+
+<style>
+.det{display:grid;gap:clamp(28px,4vw,56px);padding:clamp(20px,3.4vw,44px)}
+@media(min-width:1000px){.det{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}}
+.flow{position:relative;display:grid;grid-template-columns:10px minmax(0,1fr) 184px;height:457px}
+.flow .q{height:240px;margin-top:108.5px;border-radius:5px;background:var(--ink);box-shadow:0 0 34px rgba(255,255,255,.55)}
+.flow .pic{position:relative}.flow svg,.flow canvas{position:absolute;inset:0;width:100%;height:457px}
+.flow path{transition:opacity .25s}.flow.on path{opacity:.14}.flow.on path.hot{opacity:1}
+.flow ul{display:grid;grid-template-rows:repeat(7,36px) 205px;padding-left:10px;font:15px/1 "IBM Plex Mono",ui-monospace,monospace}
+.flow li{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:6px;border-radius:8px;transition:background .2s}
+.flow li:hover{background:rgba(255,255,255,.12)}.flow li b{font-weight:400;color:var(--soft)}
+.flow .peak{white-space:normal;display:block;align-self:center;padding-block:12px;font:16px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.flow .peak b{display:block;font:900 64px/1 Archivo,"Arial Black",sans-serif;font-stretch:118%;color:var(--sun);margin-bottom:8px;text-shadow:0 0 44px rgba(253,231,37,.55)}
+.flow code{font:600 15px "IBM Plex Mono",ui-monospace,monospace}
+@media(max-width:520px){.flow{grid-template-columns:8px minmax(0,1fr) 164px}.flow ul{font-size:14px;padding-left:6px}.flow .peak b{font-size:50px}}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 20px}
+.rings li{text-align:center;font-size:15px;line-height:1.35;color:var(--soft)}
+.rings svg{display:block;width:100%;max-width:138px;margin:0 auto 10px;overflow:visible}
+.rings circle{fill:none;stroke-width:10;stroke:rgba(255,255,255,.12)}
+.rings .v{stroke:var(--c);stroke-linecap:round;stroke-dasharray:var(--v) 327;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1)}
+@media(min-width:900px){.rings .v{filter:drop-shadow(0 0 7px var(--c))}}
+.rings.wait .v{stroke-dasharray:0 327}
+.rings text{fill:var(--ink);font:800 25px Archivo,sans-serif;font-stretch:112%;text-anchor:middle}
+</style>
+<section class="wrap" id="detector">
+  <h2>Where my <span style="white-space:nowrap">web-attack</span> detector looked</h2>
+  <div class="glass det">
+    <div>
+      <div class="flow" id="flow">
+        <div class="q"></div>
+        <div class="pic">
+          <svg viewBox="0 0 100 457" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="gt"><stop stop-color="#1f7f86"/><stop offset="1" stop-color="#7fe6d6"/></linearGradient><linearGradient id="gs"><stop stop-color="#35b779"/><stop offset=".55" stop-color="#b8de29"/><stop offset="1" stop-color="#fde725"/></linearGradient></defs>
+            <g fill="url(#gt)">
+            <path d="M0 108.5C50 108.5 50 14.9 100 14.9V21.1C50 21.1 50 114.6 0 114.6Z"/>
+            <path d="M0 114.6C50 114.6 50 49.3 100 49.3V58.7C50 58.7 50 124.1 0 124.1Z"/>
+            <path d="M0 124.1C50 124.1 50 89 100 89V91C50 91 50 126.1 0 126.1Z"/>
+            <path d="M0 126.1C50 126.1 50 122 100 122V130C50 130 50 134.1 0 134.1Z"/>
+            <path d="M0 134.1C50 134.1 50 161.5 100 161.5V162.5C50 162.5 50 135.1 0 135.1Z"/>
+            <path d="M0 134.7C50 134.7 50 194.5 100 194.5V201.5C50 201.5 50 141.7 0 141.7Z"/>
+            <path d="M0 141.7C50 141.7 50 233 100 233V235C50 235 50 143.8 0 143.8Z"/>
+            <path fill="url(#gs)" d="M0 143.8C50 143.8 50 252.2 100 252.2V456.9C50 456.9 50 348.5 0 348.5Z"/>
+            </g>
+          </svg>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <ul>
+          <li>method <b>2.6%</b></li><li>url <b>4.0%</b></li><li>host <b>0.9%</b></li><li>user-agent <b>3.3%</b></li><li>accept <b>0.2%</b></li><li>cookie <b>2.9%</b></li><li>content-type <b>0.9%</b></li>
+          <li class="peak"><b>85%</b> of its attention went to the request’s <code>content</code></li>
+        </ul>
+      </div>
+      <p class="note" style="margin-top:18px">The white bar is the model’s learned query. Each band shows the share of its attention that one field received, for one attack request from the CSIC 2010 test set (BERT-base version).</p>
+    </div>
+    <div>
+      <h3>Web-attack detection with cross-attention BERT</h3>
+      <span class="st">Experimental prototype</span>
+      <p>BERT encodes eight fields of a web request separately, then cross-attention combines them, so you can read which fields the model attended to. I distilled the BERT-base model into the smaller BERT-small and tested that one.</p>
+      <ul class="rings" id="rings">
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" style="--v:307;--c:#2fb5a7"/><text x="60" y="69">94%</text></svg>of attacks caught (recall)</li>
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" style="--v:320;--c:#90d743"/><text x="60" y="69">98%</text></svg>of alarms were right (precision)</li>
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" style="--v:316;--c:#fde725"/><text x="60" y="69">96.7%</text></svg>of requests classified correctly</li>
+      </ul>
+      <p class="note">BERT-small on 6,107 held-out requests from CSIC 2010, 2,493 of them attacks. One run on a random 80/10/10 split.</p>
+      <p class="links"><a href="https://github.com/Jayjoshi08092003/adaptive-_firewall">Code on GitHub</a><a href="https://huggingface.co/jpjoshi/quantized_bert">Model on Hugging Face</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;gap:22px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card svg{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 55%,rgba(47,181,167,.24),transparent 62%)}
+.card .tx{padding:4px clamp(20px,2.6vw,32px) clamp(24px,2.8vw,34px)}
+.card svg text{fill:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;text-anchor:middle}
+</style>
+<section class="wrap" id="research" style="padding-top:0">
+  <h2>Research</h2>
+  <div class="cards">
+    <article class="glass tilt card"><svg viewBox="0 0 420 224" id="a1" aria-hidden="true"></svg><div class="tx">
+      <h3>R-GRASP</h3><span class="st">Experimental prototype, independent research</span>
+      <p>A monitor for a model’s internal representations that flags potentially undesirable behaviour. I ran it within a layer and across layers, compared it with random controls, scored it with AUC-ROC and measured its runtime.</p></div></article>
+    <article class="glass tilt card"><svg viewBox="0 0 420 224" id="a2" aria-hidden="true"></svg><div class="tx">
+      <h3>DynAegis</h3><span class="st">Ongoing research, first author, not yet published</span>
+      <p>“Dynamic Explainable Multi-Layer Intrusion Detection Architecture with Parallel Routing, Mixture-of-Experts, and LLM-Based Cognitive Critique.” It combines XGBoost, a sparse mixture-of-experts model and TinyBERT, with SHAP and LIME for explanations and an LLM-based critique component.</p></div></article>
+    <article class="glass tilt card"><svg viewBox="0 0 420 224" id="a3" aria-hidden="true"></svg><div class="tx">
+      <h3>Explainable AI for Alzheimer’s disease from brain MRI</h3><span class="st">Ongoing Master’s thesis</span>
+      <p>I’m working with MRI data from OASIS-1 and OASIS-3, two open-access brain-imaging datasets. The pipeline covers preprocessing, brain registration and regional brain features, followed by explainable feature selection on those features.</p></div></article>
+    <article class="glass tilt card"><svg viewBox="0 0 420 224" id="a4" aria-hidden="true"></svg><div class="tx">
+      <h3>Anti-hallucination multi-agent coding system</h3><span class="st">Completed project</span>
+      <p>A multi-agent system that automates code review. An LLM judge checks generated code against local source files, and a verification turn between the Generator and Auditor agents is mandatory. Built with AutoGen v0.4, LLaMA 3.1 8B, the Groq API, retrieval-augmented generation and a Streamlit dashboard.</p></div></article>
+  </div>
+</section>
+
+<style>
+#reviewing{background:linear-gradient(120deg,#0c4a52,#125f5e 45%,#1d7a5f);clip-path:polygon(0 clamp(20px,4vw,60px),100% 0,100% calc(100% - clamp(20px,4vw,60px)),0 100%);padding-block:clamp(90px,12vw,170px)}
+#reviewing a{color:#fff}
+.two{display:grid;gap:52px clamp(32px,5vw,72px)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.rev li{padding:18px 0;border-top:1px solid rgba(255,255,255,.32)}
+.rev strong{display:block;font:900 clamp(30px,4.4vw,46px)/1.05 Archivo,sans-serif;font-stretch:122%;margin-bottom:6px}
+#reviewing h3{margin-bottom:16px}
+.piece{font:700 clamp(23px,2.6vw,29px)/1.25 Archivo,sans-serif;font-stretch:110%;text-wrap:balance}
+.toy{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 16px;margin:24px 0 12px;padding:20px;border-radius:20px;background:rgba(10,2,18,.55)}
+.toy>div>p{margin:0 0 8px;font-weight:600}
+.mx{display:grid;grid-template-columns:repeat(3,46px);gap:5px}
+.mx>*{display:grid;place-items:center;height:46px;padding:0;border:0;border-radius:9px;background:rgba(255,255,255,.13);color:#fff;font:600 16px "IBM Plex Mono",ui-monospace,monospace;transition:background .35s,color .35s}
+@media(max-width:480px){.toy{padding:14px;gap:14px}.mx{grid-template-columns:repeat(3,44px);gap:4px}.mx>*{height:44px}}
+.mx button{cursor:pointer;background:rgba(255,255,255,.24)}.mx button:hover{background:#fff;color:var(--night)}
+</style>
+<section class="wrap" id="reviewing">
+  <h2>Reviewing and writing</h2>
+  <div class="two">
+    <div>
+      <h3>Reviewer for</h3>
+      <ul class="rev">
+        <li><strong>AAAI-27</strong>AAAI/SIGAI Doctoral Consortium</li>
+        <li><strong>ICDSSA’27</strong>2nd International Conference on Data Sciences, Security and Applications, New Delhi</li>
+        <li><strong>INCSTIC-2027</strong>1st International Conference on Next-Generation Computing, Smart Technologies, and Intelligent Computing, Geeta University</li>
+      </ul>
+    </div>
+    <div>
+      <h3>On Medium</h3>
+      <p class="piece">The Mathematics of a Transformer Explained With Numbers You Can Check by Hand</p>
+      <p>A two-part series from 2026 that works through positional encoding and self-attention in PyTorch. About 1,000 views and 350 reads so far.</p>
+      <p class="links"><a href="https://medium.com/@jayjj6272/the-mathematics-of-a-transformer-explained-with-numbers-you-can-check-by-hand-with-geometric-3c6abb1181ec">Read part 2, on attention</a><a href="https://medium.com/@jayjj6272">All my articles</a></p>
+      <div class="toy" role="group" aria-label="Small attention example">
+        <div><p>Query, Q</p><div class="mx" id="q"></div></div>
+        <div><p>Key, Kᵀ</p><div class="mx" id="k"></div></div>
+        <div><p>softmax(QKᵀ/√3)</p><div class="mx" id="w"></div></div>
+      </div>
+      <p id="say" aria-live="polite"></p>
+      <p style="font-size:15px">A small example made for this page. Tap a number in Q to change it and watch the attention move.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.time{position:relative;display:grid;gap:26px;padding-left:36px}
+.time::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(180deg,#fde725,#35b779,#21918c,#6a3fa0)}
+.time article{position:relative;padding:clamp(20px,2.6vw,32px)}
+.time .dot{position:absolute;left:-36px;top:36px;width:20px;height:20px;border-radius:50%;background:var(--night);border:4px solid var(--c);box-shadow:0 0 22px var(--c)}
+.row{position:relative}
+.when{color:var(--soft);margin-bottom:6px}
+.time h3{margin-bottom:10px}
+@media(min-width:900px){.time article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px 44px;align-items:start}.time article h3{margin:0}}
+</style>
+<section class="wrap" id="experience">
+  <h2>Experience</h2>
+  <div class="time">
+    <div class="row"><i class="dot" style="--c:#fde725"></i><article class="glass">
+      <div><p class="when">July 2025 to present</p><h3>Founder and AI/ML developer, AuraDev.IO</h3></div>
+      <div><p>I built a VS Code extension with an LLM-supported, Ayurveda-based inference engine that gives developers wellness recommendations in real time. I also led its UX design, data architecture and research documentation.</p></div></article></div>
+    <div class="row"><i class="dot" style="--c:#35b779"></i><article class="glass">
+      <div><p class="when">June to July 2024</p><h3>Machine learning engineer intern, Prodigy Infotech</h3></div>
+      <div><p>Four projects: house-price prediction, customer segmentation, cat-versus-dog classification and hand-gesture recognition, using scikit-learn, TensorFlow and OpenCV.</p>
+      <p class="links"><a href="https://github.com/Jayjoshi08092003/PRODIGY_INFOTECH_ML_INTERNSHIP-BY-JAY-JOSHI">Internship code</a></p></div></article></div>
+    <div class="row"><i class="dot" style="--c:#2fb5a7"></i><article class="glass">
+      <div><p class="when">January to March 2024</p><h3>Machine learning engineer intern, Feynn Labs</h3></div>
+      <div><p>Helped develop and deploy machine learning models for predictive analytics, including feature engineering and model optimisation.</p>
+      <p class="links"><a href="https://github.com/Jayjoshi08092003/JAY-JOSHI-INTERSHIP-PROJECTS-FEYNN-LABS">Internship code</a></p></div></article></div>
+  </div>
+</section>
+
+<style>
+.map{display:grid;gap:30px clamp(28px,4vw,60px);padding:clamp(20px,3.4vw,44px)}
+@media(min-width:900px){.map{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.who{display:grid;gap:8px;align-content:start}
+.who button{min-height:48px;padding:8px 18px;text-align:left;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--ink);font:600 16px/1.3 "IBM Plex Sans",sans-serif;cursor:pointer;transition:.2s}
+.who button:hover{border-color:var(--mint)}.who button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--night);box-shadow:0 10px 36px -10px rgba(253,231,37,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chips li{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.35;transition:.3s}
+.chips.on li{color:#9c8bab}.chips.on li.lit{color:var(--night);background:var(--mint);border-color:var(--mint);box-shadow:0 0 26px rgba(139,230,216,.5)}
+@media(max-width:899px){.who{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+</style>
+<section class="wrap" id="skills" style="padding-top:0">
+  <h2>Skills, and where I used them</h2>
+  <div class="glass map">
+    <div class="who" id="who" role="group" aria-label="Projects and roles"></div>
+    <ul class="chips" id="chips"></ul>
+  </div>
+</section>
+
+<style>
+.back{display:grid;gap:22px}
+@media(min-width:900px){.back{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.back .glass{padding:clamp(22px,2.8vw,36px)}
+.back h3{margin-bottom:18px}
+.back li{padding:13px 0;border-top:1px solid var(--line);line-height:1.5}
+.back li strong{display:block;font-size:18px}.back li span{color:var(--soft)}
+.pct{position:relative;height:54px;margin:14px 0 8px}
+.pct i{position:absolute;inset:14px 0 0;background:rgba(255,255,255,.16);-webkit-mask:repeating-linear-gradient(90deg,#000 0 60%,transparent 0 100%) 0 0/1% 100%;mask:repeating-linear-gradient(90deg,#000 0 60%,transparent 0 100%) 0 0/1% 100%}
+.pct i+i{background:var(--vir);clip-path:inset(0 13.57% 0 0)}
+.pct b{position:absolute;left:86.43%;top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 16px #fff}
+</style>
+<section class="wrap" id="background" style="padding-top:0">
+  <h2>Background</h2>
+  <div class="back">
+    <div class="glass">
+      <h3>Education</h3>
+      <ul>
+        <li><strong>M.E. in Information Technology</strong> <span>L.D. College of Engineering, Gujarat Technological University. 2025 to 2027 (expected). CPI 8.0/10.</span></li>
+        <li><strong>B.E. in Computer Engineering</strong> <span>LDRP Institute of Technology and Research, Kadi Sarva Vishwavidyalaya. 2021 to 2025. CPI 8.02/10.</span></li>
+        <li><strong>GATE 2025, Data Science and AI</strong> <span>India’s national graduate entrance exam. 86.43 percentile, rank 7,747 of 57,054.</span>
+          <div class="pct" aria-hidden="true"><i></i><i></i><b></b></div></li>
+        <li><strong>HackInfinity 2023, DA-IICT</strong> <span>15th place.</span></li>
+        <li><strong>Languages</strong> <span>English, Hindi, Gujarati, Sanskrit.</span></li>
+      </ul>
+    </div>
+    <div class="glass">
+      <h3>Certificates and training</h3>
+      <ul>
+        <li><strong>Cohere Labs Open Science Community ML Summer School</strong> <span>2026</span></li>
+        <li><strong>Agentic AI</strong> <span>DeepLearning.AI, 2025</span></li>
+        <li><strong>Machine Learning Specialization</strong> <span>DeepLearning.AI and Stanford Online, 2024</span></li>
+        <li><strong>SQL (Basic)</strong> <span>HackerRank, 2024</span></li>
+        <li><strong>Analyzing and Visualizing Data with Microsoft Power BI</strong> <span>Jobaaj Learnings, 2024</span></li>
+        <li><strong>Programming in Java</strong> <span>NPTEL</span></li>
+        <li><strong>Python Programming</strong> <span>GUVI</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#contact{position:relative;text-align:center;padding-bottom:clamp(250px,34vw,420px);background:radial-gradient(ellipse 78% 74% at 50% 118%,#fff6a0 0,#fde725 17%,#90d743 31%,#35b779 43%,#21918c 56%,#31688e 70%,rgba(72,40,120,.7) 82%,transparent 100%)}
+#contact p{margin-inline:auto}
+#contact .mail{font:900 clamp(25px,6.6vw,78px)/1.1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;max-width:none;margin:22px 0 30px;overflow-wrap:anywhere}
+#contact .mail a{color:var(--ink);text-decoration-thickness:.05em}#contact .mail a:hover{color:var(--sun)}
+#contact .acts{justify-content:center}#contact .btn{background:rgba(16,3,26,.62)}#contact .btn:hover{background:var(--ink)}
+#contact small{display:block;margin-top:26px;font-size:15px;color:var(--soft)}
+</style>
+<footer class="wrap" id="contact">
+  <h2>Let’s talk</h2>
+  <p>Hiring, supervising or running a fellowship in AI safety, interpretability or AI security? Email is the best way to reach me.</p>
+  <p class="mail"><a href="mailto:jayjj6272@gmail.com" id="mail">jayjj6272@gmail.com</a></p>
+  <div class="acts">
+    <button class="btn" id="copy" type="button" aria-live="polite">Copy email address</button>
+    <a class="btn" href="https://www.linkedin.com/in/jay-joshi-7b4961232/">LinkedIn</a>
+    <a class="btn" href="https://github.com/Jayjoshi08092003">GitHub</a>
+    <a class="btn" href="https://medium.com/@jayjj6272">Medium</a>
+  </div>
+  <small>Gandhinagar, Gujarat, India (UTC+5:30). Last updated 30 December 2026.</small>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const watch = (el, fn) => { const io = new IntersectionObserver(es => fn(es[es.length - 1].isIntersecting), { threshold: .15 }); io.observe(el); return io; };
+
+/* ---- small things: CV button, copy email, scroll bar, tilt, rings ---- */
+const cvb = $('#cv'), copy = $('#copy'), mail = $('#mail'), bar = $('.prog');
+// The CV button shows only where the PDF sits beside this page, for example on GitHub Pages
+fetch(cvb.getAttribute('href'), { method: 'HEAD' }).then(r => { if (r.ok && /pdf/.test(r.headers.get('content-type') || '')) cvb.hidden = false; }).catch(() => {});
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(mail.textContent); copy.textContent = 'Email address copied'; }
+  catch { getSelection().selectAllChildren(mail); copy.textContent = 'Selected: press Ctrl or Cmd + C'; }
+  setTimeout(() => { copy.textContent = 'Copy email address'; }, 2500);
+});
+const onScroll = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+if (!still && matchMedia('(hover:hover) and (pointer:fine)').matches) for (const c of $$('.tilt')) {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.cssText = `--rx:${(.5 - y) * 7}deg;--ry:${(x - .5) * 9}deg;--mx:${x * 100}%;--my:${y * 100}%`; });
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+}
+if (!still) { const r = $('#rings'); r.classList.add('wait'); watch(r, on => { if (on) r.classList.remove('wait'); }); }
+
+/* ---- project pictures ---- */
+const spin = (vals, dur) => `<animateTransform attributeName="transform" type="translate" values="${vals}" dur="${dur}" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>`;
+const run = (d, dur, begin, col, r = 4.5) => `<circle r="${r}" fill="${col}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${d}"/></circle>`;
+{ // R-GRASP: stacked layers, one flagged spot, a monitor sliding through
+  let g = ''; const pl = cy => `M90 ${cy}L210 ${cy - 38}L330 ${cy}L210 ${cy + 38}Z`;
+  for (let k = 0; k < 5; k++) { const cy = 178 - k * 33; g += `<path d="${pl(cy)}" fill="#2fb5a7" fill-opacity=".08" stroke="#2fb5a7" stroke-opacity=".75"/>`;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const hot = i === 1 && j === -1; g += `<circle cx="${210 + (i - j) * 25}" cy="${cy + (i + j) * 7.9}" r="${hot ? 5 : 2.4}" fill="${hot ? '#fde725' : '#8be6d8'}" opacity="${hot ? 1 : .35 + ((i * 7 + j * 3 + k * 5 + 40) % 6) / 10}"/>`; } }
+  g += `<path d="M260 178V46" stroke="#fde725" stroke-width="1.5" stroke-dasharray="3 6"/><g><path d="${pl(178)}" fill="#fde725" fill-opacity=".14" stroke="#fde725" stroke-width="2.5"/>${spin('0 0;0 -132;0 0', '7s')}</g>`;
+  $('#a1').innerHTML = g;
+}
+{ // DynAegis: traffic taking parallel routes to one decision
+  const L = ['M10 112C90 112 90 44 165 44H235C300 44 300 112 340 112', 'M10 112H340', 'M10 112C90 112 90 180 165 180H235C300 180 300 112 340 112'], hex = r => 'M' + [0, 1, 2, 3, 4, 5].map(i => `${350 + r * Math.cos(i * 1.0472)} ${112 + r * Math.sin(i * 1.0472)}`).join('L') + 'Z';
+  $('#a2').innerHTML = L.map((d, i) => `<path d="${d}" fill="none" stroke="#2fb5a7" stroke-opacity=".55" stroke-width="2"/><circle cx="200" cy="${[44, 112, 180][i]}" r="17" fill="#1b0929" stroke="${['#5ec962', '#2fb5a7', '#6f8fe0'][i]}" stroke-width="3"/><circle cx="200" cy="${[44, 112, 180][i]}" r="6" fill="${['#5ec962', '#2fb5a7', '#6f8fe0'][i]}"/>`).join('')
+    + L.map((d, i) => run(d, 3.4 + i * .5, -i * .7, '#8be6d8') + run(d, 3.4 + i * .5, -1.9 - i * .7, i === 1 ? '#fde725' : '#8be6d8')).join('')
+    + `<path d="${hex(44)}" fill="#fde725" fill-opacity=".12" stroke="#fde725" stroke-width="2.5"/><path d="${hex(29)}" fill="none" stroke="#fde725" stroke-opacity=".5"/><circle cx="350" cy="112" r="10" fill="#fde725"/>`;
+}
+{ // Thesis: brain slices with two regions lit and a scan line
+  const slice = (cx, cy, s, o) => {
+    const ring = (k, a, ph) => { let d = ''; for (let i = 0; i <= 90; i++) { const t = i / 90 * 6.28319, w = 1 + a * Math.sin(11 * t + ph) + a * .6 * Math.sin(19 * t + ph * 2); d += (i ? 'L' : 'M') + (cx + s * k * 76 * w * Math.sin(t)).toFixed(1) + ' ' + (cy - s * k * 94 * w * Math.cos(t)).toFixed(1); } return d + 'Z'; };
+    const v = m => `M${cx + m * 3 * s} ${cy - 24 * s}C${cx + m * 30 * s} ${cy - 40 * s} ${cx + m * 24 * s} ${cy} ${cx + m * 8 * s} ${cy + 6 * s}C${cx + m * 26 * s} ${cy + 14 * s} ${cx + m * 32 * s} ${cy + 40 * s} ${cx + m * 15 * s} ${cy + 33 * s}`;
+    return `<g opacity="${o}" fill="none" stroke="#7fe6d6" stroke-width="1.6"><path d="${ring(1.08, 0, 0)}" stroke="#8d68b8" stroke-width="3"/><path d="${ring(.96, .024, 0)}" fill="#21918c" fill-opacity=".22"/><path d="${ring(.79, .038, 1)}" stroke-opacity=".7"/><path d="${ring(.6, .05, 2.2)}" stroke-opacity=".5"/><path d="M${cx} ${cy - 88 * s}V${cy - 32 * s}M${cx} ${cy + 40 * s}V${cy + 88 * s}"/><path d="${v(1)}" fill="#10031a"/><path d="${v(-1)}" fill="#10031a"/></g>`; };
+  const spot = x => `<ellipse cx="${x}" cy="128" rx="11" ry="15" fill="#fde725"><animate attributeName="opacity" values=".35;1;.35" dur="3s" repeatCount="indefinite"/></ellipse>`;
+  $('#a3').innerHTML = slice(74, 112, .62, .45) + slice(346, 112, .62, .45) + slice(210, 112, 1, 1) + spot(172) + spot(248) + `<g><path d="M118 112H302" stroke="#fde725" stroke-width="2.5"/>${spin('0 -96;0 96;0 -96', '6s')}</g>`;
+}
+{ // Multi-agent system: generator and auditor passing work round a loop
+  const up = 'M148 84C186 34 234 34 272 84', dn = 'M272 140C234 190 186 190 148 140', ag = (x, c, n) => `<circle cx="${x}" cy="112" r="52" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="112" r="60" fill="none" stroke="${c}" stroke-opacity=".3"/><text x="${x}" y="117">${n}</text>`;
+  $('#a4').innerHTML = `<path d="${up}" fill="none" stroke="#2fb5a7" stroke-width="2.5"/><path d="${dn}" fill="none" stroke="#fde725" stroke-width="2.5"/>` + ag(108, '#2fb5a7', 'Generator') + ag(312, '#fde725', 'Auditor')
+    + [0, .7, 1.4].map(b => run(up, 2.1, -b, '#8be6d8', 5) + run(dn, 2.1, -b, '#fde725', 5)).join('');
+}
+if (still) for (const s of $$('.card svg')) s.pauseAnimations();
+
+/* ---- attention example ---- */
+const Q = [[2, 0, 1], [0, 1, 2], [1, 1, 0]], K = [[1, 0, 2], [0, 2, 1], [1, 1, 0]], V = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]];
+const vir = t => { const x = Math.min(.999, Math.max(0, t)) * 4, i = x | 0; return `rgb(${V[i].map((a, n) => Math.round(a + (V[i + 1][n] - a) * (x - i)))})`; };
+$('#q').innerHTML = Q.flat().map((v, i) => `<button type="button" id="q${i}" aria-label="Q, token ${(i / 3 | 0) + 1}, value ${i % 3 + 1}: ${v}">${v}</button>`).join('');
+$('#k').innerHTML = K.flat().map(v => `<span>${v}</span>`).join('');
+$('#w').innerHTML = '<span></span>'.repeat(9);
+const calc = () => {
+  const W = Q.map(r => { const e = [0, 1, 2].map(j => Math.exp((r[0] * K[0][j] + r[1] * K[1][j] + r[2] * K[2][j]) / Math.sqrt(3))), s = e[0] + e[1] + e[2]; return e.map(x => x / s); }).flat();
+  $$('#w span').forEach((c, i) => { c.textContent = W[i].toFixed(2); c.style.background = vir(W[i] * 1.15); c.style.color = W[i] > .42 ? '#10031a' : '#fff'; });
+  const m = W.indexOf(Math.max(...W)); $('#say').textContent = `Strongest link: token ${(m / 3 | 0) + 1} gives ${Math.round(W[m] * 100)}% of its attention to token ${m % 3 + 1}.`;
+};
+$('#q').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.id.slice(1), r = i / 3 | 0, c = i % 3; Q[r][c] = (Q[r][c] + 1) % 4; b.textContent = Q[r][c]; b.setAttribute('aria-label', `Q, token ${r + 1}, value ${c + 1}: ${Q[r][c]}`); calc(); });
+calc();
+
+/* ---- skills map ---- */
+const used = {
+  'Web-attack detector': ['Python', 'PyTorch', 'Hugging Face Transformers', 'Cross-attention', 'Knowledge distillation', 'scikit-learn'],
+  'R-GRASP': ['Representation monitoring', 'Random controls', 'AUC-ROC'],
+  'DynAegis': ['XGBoost', 'Mixture-of-experts', 'TinyBERT', 'SHAP', 'LIME'],
+  'Alzheimer’s thesis': ['MRI preprocessing', 'Brain registration', 'Explainable feature selection'],
+  'Multi-agent coding system': ['Python', 'AutoGen', 'RAG', 'LLM-as-a-judge', 'LLaMA 3.1', 'Groq API', 'Streamlit'],
+  'AuraDev.IO': ['Python', 'TypeScript', 'Node.js', 'VS Code API', 'Neo4j', 'MongoDB', 'OpenCV', 'MediaPipe'],
+  'Internships': ['Python', 'scikit-learn', 'TensorFlow', 'OpenCV']
+};
+const all = [...new Set([...Object.values(used).flat(), 'SQL', 'C++', 'C', 'Java', 'JavaScript', 'React', 'SQLite', 'Firebase', 'Git'])], who = $('#who'), chips = $('#chips');
+who.innerHTML = Object.keys(used).map((n, i) => `<button type="button" id="w${i}" aria-pressed="false">${n}</button>`).join('');
+chips.innerHTML = all.map(n => `<li>${n}</li>`).join('');
+const pick = b => { const on = b && b.getAttribute('aria-pressed') !== 'true'; for (const x of who.children) x.setAttribute('aria-pressed', x === b && on); chips.classList.toggle('on', !!on);
+  for (const c of chips.children) c.classList.toggle('lit', !!on && used[b.textContent].includes(c.textContent)); };
+who.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); });
+pick(who.children[0]);
+
+/* ---- attention flow: highlight a field, and let particles run along the ribbons ---- */
+{
+  const flow = $('#flow'), paths = [...flow.querySelectorAll('g path')], c2 = flow.querySelector('canvas'), x2 = c2.getContext('2d');
+  [...flow.querySelectorAll('li')].forEach((li, i) => { const set = on => { flow.classList.toggle('on', on); paths.forEach((p, j) => p.classList.toggle('hot', on && i === j)); };
+    li.addEventListener('pointerenter', () => set(true)); li.addEventListener('pointerleave', () => set(false)); });
+  const R = [[108.5, 6.1, 14.9], [114.6, 9.5, 49.3], [124.1, 2, 89], [126.1, 8, 122], [134.1, 1, 161.5], [134.7, 7, 194.5], [141.7, 2.1, 233], [143.8, 204.7, 252.2]];
+  const dots = [], pickR = () => { const r = Math.random(); return r < .55 ? 7 : Math.random() * 7 | 0; };
+  for (let i = 0; i < 120; i++) dots.push({ r: pickR(), u: Math.random(), s: .12 + Math.random() * .16, o: Math.random() });
+  let vis = false, last = 0;
+  const step = now => { if (!vis) return; const w = c2.clientWidth, d = Math.min(2, devicePixelRatio), dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (c2.width !== (w * d | 0)) { c2.width = w * d; c2.height = 457 * d; } x2.setTransform(d, 0, 0, d, 0, 0); x2.clearRect(0, 0, w, 457);
+    for (const p of dots) { p.u += p.s * dt; if (p.u > 1) { p.u = 0; p.r = pickR(); p.o = Math.random(); }
+      const [a, t, b] = R[p.r], u = p.u, v = 1 - u, x = (150 * v * v * u + 150 * v * u * u + 100 * u * u * u) / 100 * w, k = 3 * v * u * u + u * u * u, y = a + (b - a) * k + t * (.06 + .88 * p.o);
+      x2.fillStyle = p.r === 7 ? 'rgba(16,3,26,.62)' : '#fff'; x2.beginPath(); x2.arc(x, y, p.r === 7 ? 2.1 : 1.7, 0, 7); x2.fill(); }
+    requestAnimationFrame(step); };
+  if (!still) watch(flow, on => { if (on && !vis) { vis = true; last = performance.now(); requestAnimationFrame(step); } else if (!on) vis = false; });
+}
+
+/* ---- first screen: a layered model in WebGL, with a monitor sliding through it ---- */
+{
+  const cv = $('#net'), hero = $('.hero'), gl = cv.getContext('webgl', { alpha: false, antialias: true });
+  if (!gl) cv.remove(); else {
+    const VIR = `vec3 vir(float t){vec3 a=vec3(.2777,.0054,.3341),b=vec3(.1051,1.4046,1.3846),c=vec3(-.3309,.2148,.0951),d=vec3(-4.6342,-5.7991,-19.3324),e=vec3(6.2283,14.1799,56.6906),f=vec3(4.7764,-13.7451,-65.3530),g=vec3(-5.4355,4.6459,26.3124);return a+t*(b+t*(c+t*(d+t*(e+t*(f+t*g)))));}`;
+    const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); return p; };
+    const back = prog(`attribute vec2 p;varying vec2 U;void main(){U=p*.5+.5;gl_Position=vec4(p,0.,1.);}`,
+      `precision highp float;varying vec2 U;uniform vec2 F;uniform float R;void main(){vec2 k=vec2(R,1.);float d=distance(U*k,F*k);vec3 c=vec3(.063,.012,.102)+vec3(.02,.17,.18)*exp(-d*d*3.6)+vec3(.13,.03,.2)*exp(-pow(distance(U*k,vec2(.1*R,.9)),2.)*2.2);gl_FragColor=vec4(c,1.);}`);
+    const node = prog(`precision highp float;attribute vec3 p;attribute vec4 a;uniform mat4 M;uniform float T,H,Z;uniform vec4 P[4];varying vec3 C;varying float A;${VIR}
+      void main(){float v=.13+.1*sin(T*.9+a.y*40.)+.34*pow(max(0.,sin(a.z*5.+a.x*.9-T*1.1)*sin(a.w*4.-a.x*.7+T*.6)),3.);
+      for(int i=0;i<4;i++){float d=T-P[i].z;if(d>0.&&d<6.){float f=a.x-d*2.6+.6;vec2 q=a.zw-P[i].xy;v+=P[i].w*1.25*exp(-dot(q,q)*7.)*exp(-f*f*.8);}}
+      v=clamp(v,0.,1.);float mq=(a.x-H)*2.4,m=exp(-mq*mq),g=m*step(.92,a.y);gl_Position=M*vec4(p,1.);
+      C=mix(vir(.22+.74*v),vec3(1.,.92,.2),g);A=.4+.75*max(v,max(g*1.2,m*.45));gl_PointSize=(4.2+13.*v+g*20.+m*3.)*Z/gl_Position.w;}`,
+      `precision highp float;varying vec3 C;varying float A;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;gl_FragColor=vec4(C*A*(pow(1.-d,2.4)*.7+smoothstep(.40,.26,d)),1.);}`);
+    const wire = prog(`attribute vec3 p;attribute vec3 a;uniform mat4 M;varying vec3 V;void main(){gl_Position=M*vec4(p,1.);V=a;}`,
+      `precision highp float;varying vec3 V;uniform float T;void main(){float h=fract(T*(.18+V.y*.3)+V.y*7.)*1.5-.25,d=V.z-h,g=exp(-d*d*70.)*step(.45,V.y);gl_FragColor=vec4(mix(vec3(.16,.42,.5),vec3(.5,.95,.62),g)*(.10+.75*g),1.);}`);
+    const flat = prog(`attribute vec3 p;uniform mat4 M;uniform vec4 O;void main(){gl_Position=M*vec4(p.x+O.x,p.yz*O.y,1.);}`, `precision highp float;uniform vec4 K;void main(){gl_FragColor=K;}`);
+    const L = 8, G = innerWidth < 700 ? 10 : 13, S = 4.2, D = .95, at = (l, r, c) => [(l - (L - 1) / 2) * D, (r / (G - 1) - .5) * S, (c / (G - 1) - .5) * S], N = [], E = [];
+    for (let l = 0; l < L; l++) for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) N.push(...at(l, r, c), l, Math.random(), c / (G - 1), r / (G - 1));
+    const near = v => Math.max(0, Math.min(G - 1, v + Math.round((Math.random() - .5) * 5)));
+    for (let l = 0; l < L - 1; l++) for (let k = 0; k < G * G * .7; k++) { const r = Math.random() * G | 0, c = Math.random() * G | 0, s = Math.random(); E.push(...at(l, r, c), l, s, 0, ...at(l + 1, near(r), near(c)), l, s, 1); }
+    const buf = a => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return b; };
+    const h = S / 2 + .22, bQ = buf([-1, -1, 1, -1, -1, 1, 1, 1]), bN = buf(N), bE = buf(E), bF = buf([0, -h, -h, 0, h, -h, 0, h, h, 0, -h, h]);
+    const use = (p, b, stride, list) => { gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, b); let o = 0; for (const [n, s] of list) { const i = gl.getAttribLocation(p, n); if (i >= 0) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, stride * 4, o * 4); } o += s; } return n => gl.getUniformLocation(p, n); };
+    const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+    const P = new Float32Array(16), t0 = performance.now(); let np = 0, nextP = .3, tx = 0, ty = 0, mx = 0, my = 0, vis = false;
+    const fire = (u, v, t) => { P.set([u, v, t, 1], np * 4); np = (np + 1) % 4; };
+    const draw = T => {
+      const d = Math.min(2, devicePixelRatio), W = cv.clientWidth * d | 0, HH = cv.clientHeight * d | 0; if (cv.width !== W || cv.height !== HH) { cv.width = W; cv.height = HH; } gl.viewport(0, 0, W, HH);
+      const wide = cv.clientWidth > 900, asp = W / HH, f = 3.1, far = wide ? Math.max(14, 22.5 / asp) : 2.8 + 12.8 / asp, sx = wide ? .44 : 0, sy = wide ? .05 : .41;
+      mx += (tx - mx) * .06; my += (ty - my) * .06;
+      const yaw = -.98 + mx * .4 + Math.sin(T * .17) * .1, pit = .36 + my * .25, cy = Math.cos(yaw), y = Math.sin(yaw), cx = Math.cos(pit), x = Math.sin(pit);
+      const M = mul([f / asp, 0, 0, 0, 0, f, 0, 0, -sx, -sy, -1.01, -1, 0, 0, -1.005, 0], mul([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -far, 1], mul([1, 0, 0, 0, 0, cx, x, 0, 0, -x, cx, 0, 0, 0, 0, 1], [cy, 0, -y, 0, 0, 1, 0, 0, y, 0, cy, 0, 0, 0, 0, 1])));
+      const cyc = (T / 1.7) % (2 * (L - 1)), i0 = Math.floor(cyc), fr = Math.max(0, (cyc - i0 - .4) / .6), s = i0 + fr * fr * (3 - 2 * fr), H = s <= L - 1 ? s : 2 * (L - 1) - s;
+      gl.disable(gl.BLEND); let u = use(back, bQ, 2, [['p', 2]]); gl.uniform2f(u('F'), .5 + sx / 2, .5 + sy / 2); gl.uniform1f(u('R'), asp); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      u = use(wire, bE, 6, [['p', 3], ['a', 3]]); gl.uniformMatrix4fv(u('M'), false, M); gl.uniform1f(u('T'), T); gl.drawArrays(gl.LINES, 0, E.length / 6);
+      u = use(node, bN, 7, [['p', 3], ['a', 4]]); gl.uniformMatrix4fv(u('M'), false, M); gl.uniform1f(u('T'), T); gl.uniform1f(u('H'), H); gl.uniform1f(u('Z'), .062 * S / (G - 1) * HH / 2 * f); gl.uniform4fv(u('P'), P); gl.drawArrays(gl.POINTS, 0, N.length / 7);
+      u = use(flat, bF, 3, [['p', 3]]); gl.uniformMatrix4fv(u('M'), false, M); const X = (H - (L - 1) / 2) * D;
+      gl.uniform4f(u('O'), X, 1, 0, 0); gl.uniform4f(u('K'), .15, .137, .02, 1); gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
+      gl.uniform4f(u('K'), .85, .77, .12, 1); for (const k of [1, 1.005, 1.01, 1.015, .995, .99]) { gl.uniform4f(u('O'), X, k, 0, 0); gl.drawArrays(gl.LINE_LOOP, 0, 4); }
+    };
+    const loop = now => { if (!vis || document.hidden) { vis = false; return; } const T = (now - t0) / 1000; if (T > nextP) { fire(.15 + Math.random() * .7, .15 + Math.random() * .7, T); nextP = T + 2.3; } draw(T); requestAnimationFrame(loop); };
+    const go = () => { if (!vis) { vis = true; requestAnimationFrame(loop); } };
+    if (still) { fire(.4, .6, 1); const ro = new ResizeObserver(() => draw(2.6)); ro.observe(cv); }
+    else {
+      const io = watch(hero, on => { if (on) go(); else vis = false; });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && hero.getBoundingClientRect().bottom > 0) go(); });
+      hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; });
+      hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; const r = hero.getBoundingClientRect(); fire((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, (performance.now() - t0) / 1000); });
+    }
+  }
+}
+}
+</script>
+</body>
+</html>
